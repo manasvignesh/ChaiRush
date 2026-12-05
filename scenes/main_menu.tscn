@@ -1,0 +1,519 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/theme/bazaar_theme.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bazaar_evening.png" id="3"]
+[ext_resource type="FontVariation" path="res://assets/fonts/display_font.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dish_chai.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dish_samosa.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dish_panipuri.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icon_rupee.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icon_crown.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icon_chili.png" id="10"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_title_card"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.16, 0.05, 0.14, 0.90)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(1, 0.72, 0.16, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 10
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+bg_color = Color(0.12, 0.05, 0.13, 0.90)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.95, 0.65, 0.18, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_endless_normal"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.76, 0.14, 0.42, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(1, 0.82, 0.46, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_endless_hover"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.88, 0.22, 0.50, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(1, 0.95, 0.72, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(1, 0.4, 0.7, 0.4)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[node name="MainMenu" type="Control" groups=["pf_scene"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="BazaarBg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DimOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.02, 0.07, 0.44)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="TopBar" type="HBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="RankPill" type="PanelContainer" parent="SafeMargin/TopBar"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Row" type="HBoxContainer" parent="SafeMargin/TopBar/RankPill"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CrownIcon" type="TextureRect" parent="SafeMargin/TopBar/RankPill/Row"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+texture = ExtResource("9")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InfoVBox" type="VBoxContainer" parent="SafeMargin/TopBar/RankPill/Row"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="RankLabel" type="Label" parent="SafeMargin/TopBar/RankPill/Row/InfoVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.34, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 16
+text = "Street Cart • +0% Tips"
+
+[node name="ProgRow" type="HBoxContainer" parent="SafeMargin/TopBar/RankPill/Row/InfoVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RankBar" type="ProgressBar" parent="SafeMargin/TopBar/RankPill/Row/InfoVBox/ProgRow"]
+custom_minimum_size = Vector2(140, 10)
+layout_mode = 2
+size_flags_vertical = 4
+value = 0.0
+show_percentage = false
+
+[node name="NextRankLabel" type="Label" parent="SafeMargin/TopBar/RankPill/Row/InfoVBox/ProgRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.76, 1)
+theme_override_font_sizes/font_size = 12
+text = "₹0 / ₹1500"
+
+[node name="Spacer" type="Control" parent="SafeMargin/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MuteBtn" type="Button" parent="SafeMargin/TopBar"]
+layout_mode = 2
+size_flags_vertical = 0
+focus_mode = 0
+text = "SOUND: ON"
+
+[node name="MainVBox" type="VBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 11
+alignment = 1
+
+[node name="TitleCard" type="PanelContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_title_card")
+
+[node name="TitleVBox" type="VBoxContainer" parent="SafeMargin/MainVBox/TitleCard"]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="StallTag" type="Label" parent="SafeMargin/MainVBox/TitleCard/TitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.96, 0.85, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 16
+text = "★ CHAI & CHAAT STREET STALL ★"
+horizontal_alignment = 1
+
+[node name="GameTitle" type="Label" parent="SafeMargin/MainVBox/TitleCard/TitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.24, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 48
+text = "CHAI RUSH BLITZ"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="SafeMargin/MainVBox/TitleCard/TitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.86, 1)
+theme_override_font_sizes/font_size = 15
+text = "Click/Tap or Press [1] [2] [3] to Cook  •  Click Dish/Customer or [SPACE] to Serve!"
+horizontal_alignment = 1
+
+[node name="MenuShowcase" type="HBoxContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="ChaiCard" type="PanelContainer" parent="SafeMargin/MainVBox/MenuShowcase"]
+custom_minimum_size = Vector2(214, 78)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Row" type="HBoxContainer" parent="SafeMargin/MainVBox/MenuShowcase/ChaiCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="SafeMargin/MainVBox/MenuShowcase/ChaiCard/Row"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Txt" type="VBoxContainer" parent="SafeMargin/MainVBox/MenuShowcase/ChaiCard/Row"]
+layout_mode = 2
+alignment = 1
+
+[node name="T" type="Label" parent="SafeMargin/MainVBox/MenuShowcase/ChaiCard/Row/Txt"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.34, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 16
+text = "[1] Masala Chai"
+
+[node name="D" type="Label" parent="SafeMargin/MainVBox/MenuShowcase/ChaiCard/Row/Txt"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Tap Sweet Spot!"
+
+[node name="SamosaCard" type="PanelContainer" parent="SafeMargin/MainVBox/MenuShowcase"]
+custom_minimum_size = Vector2(214, 78)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Row" type="HBoxContainer" parent="SafeMargin/MainVBox/MenuShowcase/SamosaCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="SafeMargin/MainVBox/MenuShowcase/SamosaCard/Row"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Txt" type="VBoxContainer" parent="SafeMargin/MainVBox/MenuShowcase/SamosaCard/Row"]
+layout_mode = 2
+alignment = 1
+
+[node name="T" type="Label" parent="SafeMargin/MainVBox/MenuShowcase/SamosaCard/Row/Txt"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.34, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 16
+text = "[2] Samosa Kadai"
+
+[node name="D" type="Label" parent="SafeMargin/MainVBox/MenuShowcase/SamosaCard/Row/Txt"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Plate Golden-Brown!"
+
+[node name="PaniCard" type="PanelContainer" parent="SafeMargin/MainVBox/MenuShowcase"]
+custom_minimum_size = Vector2(214, 78)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Row" type="HBoxContainer" parent="SafeMargin/MainVBox/MenuShowcase/PaniCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="SafeMargin/MainVBox/MenuShowcase/PaniCard/Row"]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Txt" type="VBoxContainer" parent="SafeMargin/MainVBox/MenuShowcase/PaniCard/Row"]
+layout_mode = 2
+alignment = 1
+
+[node name="T" type="Label" parent="SafeMargin/MainVBox/MenuShowcase/PaniCard/Row/Txt"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.34, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 16
+text = "[3] Pani Puri"
+
+[node name="D" type="Label" parent="SafeMargin/MainVBox/MenuShowcase/PaniCard/Row/Txt"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Fast 2-Tap Chaat!"
+
+[node name="StatsBar" type="HBoxContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="HighScoreBox" type="PanelContainer" parent="SafeMargin/MainVBox/StatsBar"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="HBox" type="HBoxContainer" parent="SafeMargin/MainVBox/StatsBar/HighScoreBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="SafeMargin/MainVBox/StatsBar/HighScoreBox/HBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lbl" type="Label" parent="SafeMargin/MainVBox/StatsBar/HighScoreBox/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Best Shift:"
+
+[node name="HighScoreValue" type="Label" parent="SafeMargin/MainVBox/StatsBar/HighScoreBox/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 18
+text = "₹0"
+
+[node name="EndlessBox" type="PanelContainer" parent="SafeMargin/MainVBox/StatsBar"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="HBox" type="HBoxContainer" parent="SafeMargin/MainVBox/StatsBar/EndlessBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="SafeMargin/MainVBox/StatsBar/EndlessBox/HBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("10")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lbl" type="Label" parent="SafeMargin/MainVBox/StatsBar/EndlessBox/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Best Endless:"
+
+[node name="EndlessValue" type="Label" parent="SafeMargin/MainVBox/StatsBar/EndlessBox/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.56, 0.86, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 18
+text = "₹0"
+
+[node name="BankedBox" type="PanelContainer" parent="SafeMargin/MainVBox/StatsBar"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="HBox" type="HBoxContainer" parent="SafeMargin/MainVBox/StatsBar/BankedBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="SafeMargin/MainVBox/StatsBar/BankedBox/HBox"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Lbl" type="Label" parent="SafeMargin/MainVBox/StatsBar/BankedBox/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Banked Tips:"
+
+[node name="BankedValue" type="Label" parent="SafeMargin/MainVBox/StatsBar/BankedBox/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 1, 0.58, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 18
+text = "₹0"
+
+[node name="MissionsPanel" type="PanelContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/MainVBox/MissionsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="SafeMargin/MainVBox/MissionsPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.32, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 15
+text = "STALL MISSIONS — Complete for Bonus Rupees!"
+horizontal_alignment = 1
+
+[node name="MissionsRow" type="HBoxContainer" parent="SafeMargin/MainVBox/MissionsPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ButtonsRow" type="HBoxContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="StartBtn" type="Button" parent="SafeMargin/MainVBox/ButtonsRow"]
+custom_minimum_size = Vector2(226, 54)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 23
+text = "OPEN STALL! (90s)"
+
+[node name="EndlessBtn" type="Button" parent="SafeMargin/MainVBox/ButtonsRow"]
+custom_minimum_size = Vector2(226, 54)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/hover = SubResource("StyleBoxFlat_endless_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_endless_normal")
+text = "ENDLESS RUSH ∞"
+
+[node name="ShopBtn" type="Button" parent="SafeMargin/MainVBox/ButtonsRow"]
+custom_minimum_size = Vector2(180, 54)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 21
+text = "UPGRADES"
+
+[node name="ShopModal" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -395.0
+offset_top = -238.0
+offset_right = 395.0
+offset_bottom = 238.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_title_card")
+
+[node name="ShopVBox" type="VBoxContainer" parent="ShopModal"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ShopHeader" type="HBoxContainer" parent="ShopModal/ShopVBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="ShopModal/ShopVBox/ShopHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.86, 0.28, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 26
+text = "STALL UPGRADES (6)"
+
+[node name="ShopBankedLabel" type="Label" parent="ShopModal/ShopVBox/ShopHeader"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 1, 0.58, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 20
+text = "Bank: ₹0"
+
+[node name="CardsGrid" type="GridContainer" parent="ShopModal/ShopVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="CloseShopBtn" type="Button" parent="ShopModal/ShopVBox"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 19
+text = "BACK"

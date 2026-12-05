@@ -1,0 +1,256 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_over.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/theme/bazaar_theme.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bazaar_evening.png" id="3"]
+[ext_resource type="FontVariation" path="res://assets/fonts/display_font.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/icon_crown.png" id="5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.14, 0.05, 0.14, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 4
+border_color = Color(1, 0.72, 0.18, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="GameOver" type="Control" groups=["pf_scene"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2")
+script = ExtResource("1")
+
+[node name="BazaarBg" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.02, 0.06, 0.64)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 10
+
+[node name="MainVBox" type="VBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="HeaderCard" type="PanelContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="SafeMargin/MainVBox/HeaderCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="SafeMargin/MainVBox/HeaderCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.25, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 28
+text = "SHIFT COMPLETE!"
+horizontal_alignment = 1
+
+[node name="BadgesRow" type="HBoxContainer" parent="SafeMargin/MainVBox/HeaderCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="NewHighBadge" type="Label" parent="SafeMargin/MainVBox/HeaderCard/VBox/BadgesRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 1, 0.58, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 17
+text = "★ NEW HIGH SCORE! ★"
+
+[node name="RankUpBadge" type="Label" parent="SafeMargin/MainVBox/HeaderCard/VBox/BadgesRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.96, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 17
+text = "★ RANK UP! ★"
+
+[node name="StatsGrid" type="GridContainer" parent="SafeMargin/MainVBox/HeaderCard/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 22
+theme_override_constants/v_separation = 2
+columns = 4
+
+[node name="EarnedLbl" type="Label" parent="SafeMargin/MainVBox/HeaderCard/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Stall Tips:"
+
+[node name="EarnedVal" type="Label" parent="SafeMargin/MainVBox/HeaderCard/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.26, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 18
+text = "+₹0"
+
+[node name="DishesLbl" type="Label" parent="SafeMargin/MainVBox/HeaderCard/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Served:"
+
+[node name="DishesVal" type="Label" parent="SafeMargin/MainVBox/HeaderCard/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 18
+text = "0"
+
+[node name="ComboLbl" type="Label" parent="SafeMargin/MainVBox/HeaderCard/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Best Combo:"
+
+[node name="ComboVal" type="Label" parent="SafeMargin/MainVBox/HeaderCard/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.58, 0.82, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 18
+text = "x1"
+
+[node name="HighLbl" type="Label" parent="SafeMargin/MainVBox/HeaderCard/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Best Shift:"
+
+[node name="HighVal" type="Label" parent="SafeMargin/MainVBox/HeaderCard/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.96, 0.88, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 18
+text = "₹0"
+
+[node name="RankRow" type="HBoxContainer" parent="SafeMargin/MainVBox/HeaderCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Crown" type="TextureRect" parent="SafeMargin/MainVBox/HeaderCard/VBox/RankRow"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RankLabel" type="Label" parent="SafeMargin/MainVBox/HeaderCard/VBox/RankRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.36, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 15
+text = "Street Cart (+0% Tips)"
+
+[node name="RankBar" type="ProgressBar" parent="SafeMargin/MainVBox/HeaderCard/VBox/RankRow"]
+custom_minimum_size = Vector2(140, 11)
+layout_mode = 2
+size_flags_vertical = 4
+value = 0.0
+show_percentage = false
+
+[node name="MissionBonusLbl" type="Label" parent="SafeMargin/MainVBox/HeaderCard/VBox/RankRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 1, 0.62, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 15
+text = "Mission Bonus: +₹0"
+
+[node name="MissionsRow" type="HBoxContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ShopHeaderRow" type="HBoxContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+
+[node name="ShopTitle" type="Label" parent="SafeMargin/MainVBox/ShopHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.86, 0.28, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 21
+text = "UPGRADE YOUR STALL"
+
+[node name="BankValue" type="Label" parent="SafeMargin/MainVBox/ShopHeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 1, 0.58, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 20
+text = "Banked Rupees: ₹0"
+
+[node name="ShopGrid" type="GridContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="ActionsRow" type="HBoxContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="PlayAgainBtn" type="Button" parent="SafeMargin/MainVBox/ActionsRow"]
+custom_minimum_size = Vector2(236, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 21
+text = "PLAY SHIFT AGAIN"
+
+[node name="SwitchModeBtn" type="Button" parent="SafeMargin/MainVBox/ActionsRow"]
+custom_minimum_size = Vector2(226, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 19
+text = "TRY ENDLESS RUSH"
+
+[node name="MenuBtn" type="Button" parent="SafeMargin/MainVBox/ActionsRow"]
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 19
+text = "MAIN MENU"

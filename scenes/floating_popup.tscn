@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/floating_popup.gd" id="1"]
+[ext_resource type="FontVariation" path="res://assets/fonts/display_font.tres" id="2"]
+
+[node name="FloatingPopup" type="Label"]
+custom_minimum_size = Vector2(240, 36)
+offset_right = 240.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.03, 0.04, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 24
+text = "+₹50!"
+horizontal_alignment = 1
+script = ExtResource("1")
